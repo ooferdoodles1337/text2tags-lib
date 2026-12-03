@@ -1,7 +1,7 @@
 import gradio as gr
 from text2tags import TaggerLlama
 
-model = TaggerLlama()
+model = TaggerLlama(n_ctx=512)
 
 
 def predict(caption, max_tokens, temperature, top_k, top_p, repeat_penalty):
@@ -14,7 +14,7 @@ demo = gr.Interface(
     fn=predict,
     inputs=[
         gr.Textbox(label="Caption"),
-        gr.Slider(0, 256, step=16, value=128, label='max_tokens'),
+        gr.Slider(16, 256, step=16, value=128, label='max_tokens'),
         gr.Slider(0, 2, step=0.1, value=0.8, label='temperature'),
         gr.Slider(0, 100, step=5, value=40, label='top_k'),
         gr.Slider(0, 2, step=0.05, value=0.95, label='top_p'),
@@ -26,7 +26,7 @@ demo = gr.Interface(
     examples=[
         ["Minato Aqua from hololive with pink and blue twintails in a blue maid outfit"],
     ],
-    allow_flagging="never"
+    flagging_mode="never",
 )
 
 demo.launch()
