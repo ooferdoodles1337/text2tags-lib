@@ -24,3 +24,6 @@ classifiers = [
 Homepage = "https://github.com/ooferdoodles1337/text2tags-lib"
 Download = "https://github.com/ooferdoodles1337/text2tags-lib/archive/refs/heads/master.zip"
 Repository = "https://github.com/ooferdoodles1337/text2tags-lib"
+
+[tool.setuptools.package-data]
+text2tags = ["tags.txt"]
